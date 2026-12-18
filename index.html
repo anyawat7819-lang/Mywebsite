@@ -1,0 +1,91 @@
+from pathlib import Path
+import zipfile
+
+root = Path("/mnt/data/JJK_PROJECT")
+(root / "Characters").mkdir(parents=True, exist_ok=True)
+(root / "Yuta_Okkotsu").mkdir(parents=True, exist_ok=True)
+(root / "JJK_Information").mkdir(parents=True, exist_ok=True)
+
+html = r'''<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JJK Archive</title>
+  <style>
+    :root { --bg:#090a0f; --panel:#141722; --muted:#a7adbd; --accent:#a78bfa; --line:#292d3b; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:Arial, sans-serif; color:#f5f3ff;
+      background:radial-gradient(circle at top right,#252044 0,transparent 35%),var(--bg);
+      min-height:100vh;
+    }
+    header { padding:54px 8vw 35px; border-bottom:1px solid var(--line); }
+    .tag { color:var(--accent); letter-spacing:3px; font-size:12px; font-weight:bold; }
+    h1 { font-size:clamp(36px,7vw,68px); margin:12px 0; }
+    header p { color:var(--muted); max-width:620px; line-height:1.7; }
+    main { padding:30px 8vw 60px; max-width:1200px; margin:auto; }
+    .section-title { font-size:22px; margin:12px 0 18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    .card {
+      background:linear-gradient(145deg,#191d2b,#11131c); border:1px solid var(--line);
+      border-radius:18px; padding:22px; min-height:150px; transition:.2s;
+    }
+    .card:hover { transform:translateY(-4px); border-color:var(--accent); }
+    .icon { font-size:28px; }
+    h2 { font-size:18px; margin:14px 0 8px; }
+    .card p { color:var(--muted); line-height:1.6; font-size:14px; margin:0; }
+    .note { margin-top:26px; padding:16px 18px; border-left:3px solid var(--accent);
+      background:#171525; color:#d9d3f5; border-radius:8px; line-height:1.6; }
+    footer { color:#777f91; text-align:center; padding:24px; font-size:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="tag">JUJUTSU KAISEN • FAN PROJECT</div>
+    <h1>JJK Archive</h1>
+    <p>พื้นที่รวมข้อมูลตัวละครและเรื่องราวจาก Jujutsu Kaisen ในสไตล์ Dark Cinematic</p>
+  </header>
+  <main>
+    <h2 class="section-title">แฟ้มข้อมูล</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="icon">📁</div>
+        <h2>Characters</h2>
+        <p>รวมแฟ้มตัวละครจากเรื่อง Jujutsu Kaisen</p>
+      </article>
+      <article class="card">
+        <div class="icon">🤍</div>
+        <h2>Yuta Okkotsu</h2>
+        <p>แฟ้มพิเศษสำหรับประวัติ ข้อมูล และโน้ตเกี่ยวกับยูตะ</p>
+      </article>
+      <article class="card">
+        <div class="icon">📖</div>
+        <h2>JJK Information</h2>
+        <p>จดข้อมูลเกี่ยวกับโลกไสยเวท เทคนิค และเนื้อเรื่อง</p>
+      </article>
+    </div>
+    <div class="note">
+      ✦ เริ่มต้นแก้ไขได้เลย: เพิ่มข้อมูลตัวละคร รูปภาพที่มีสิทธิ์ใช้งาน
+      และรายละเอียดที่ต้องการลงในแฟ้มแต่ละโฟลเดอร์
+    </div>
+  </main>
+  <footer>Unofficial fan-made project • Not affiliated with the creators of Jujutsu Kaisen</footer>
+</body>
+</html>
+'''
+(root / "index.html").write_text(html, encoding="utf-8")
+(root / "README.txt").write_text(
+    "JJK PROJECT\n\nเปิดไฟล์ index.html ด้วยเว็บเบราว์เซอร์เพื่อดูหน้าเว็บ\n"
+    "โฟลเดอร์ Characters, Yuta_Okkotsu และ JJK_Information ใช้เก็บข้อมูลเพิ่มเติม\n",
+    encoding="utf-8"
+)
+(root / "Characters" / "README.txt").write_text("เก็บข้อมูลตัวละคร JJK ที่ต้องการเพิ่ม\n", encoding="utf-8")
+(root / "Yuta_Okkotsu" / "README.txt").write_text("แฟ้มสำหรับข้อมูลและโน้ตเกี่ยวกับ Yuta Okkotsu\n", encoding="utf-8")
+(root / "JJK_Information" / "README.txt").write_text("เก็บข้อมูลโลกไสยเวท เทคนิค และเนื้อเรื่อง\n", encoding="utf-8")
+
+zip_path = Path("/mnt/data/JJK_PROJECT.zip")
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    for p in root.rglob("*"):
+        z.write(p, p.relative_to(root.parent))
+print(f"สร้างโฟลเดอร์และไฟล์เรียบร้อย: {zip_path}")
